@@ -151,7 +151,7 @@ int setKillSwitch(bool enable) {
     SimPeripheryMessage message = SimPeripheryMessage(enable ? SimPeripheryCommand::MotorPermit : SimPeripheryCommand::MotorForbid);
     write(peripherySocket, &message, sizeof(SimPeripheryMessage));
     killSwitchEnabled = enable;
-    if (!publishMessage("api/events", enable ? "type=kill_switch&event=Kill-switch is enabled" : "type=kill_switch&event=Kill-switch is disabled"))
+    if (!publishMessage(const_cast<char*>("api/events"), const_cast<char*>(enable ? "type=kill_switch&event=Kill-switch is enabled" : "type=kill_switch&event=Kill-switch is disabled")))
         logEntry("Failed to publish event message", ENTITY_NAME, LogLevel::LOG_WARNING);
 
     return 1;
@@ -160,7 +160,7 @@ int setKillSwitch(bool enable) {
 int setCargoLock(bool enable) {
     SimPeripheryMessage message = SimPeripheryMessage(enable ? SimPeripheryCommand::CargoPermit : SimPeripheryCommand::CargoForbid);
     write(peripherySocket, &message, sizeof(SimPeripheryMessage));
-    if (!publishMessage("api/events", enable ? "type=cargo_lock&event=Cargo lock is enabled" : "type=kill_switch&event=Cargo lock is disabled"))
+    if (!publishMessage(const_cast<char*>("api/events"), const_cast<char*>(enable ? "type=cargo_lock&event=Cargo lock is enabled" : "type=cargo_lock&event=Cargo lock is disabled")))
         logEntry("Failed to publish event message", ENTITY_NAME, LogLevel::LOG_WARNING);
 
     return 1;
