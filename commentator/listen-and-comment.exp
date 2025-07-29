@@ -1,0 +1,17 @@
+#!/usr/bin/expect
+
+# packages require to be installed on ubuntu 22.04
+# sox mosquitto-clients
+spawn mosquitto_sub -v -t "api/events/+" -h 127.0.0.1 -q 1
+set timeout -1
+expect_after eof {exit 0}
+expect_after timeout {exit 1}
+expect {
+    "type=mission_command&event=New mission command: 1 Takeoff" { exec >@stdout 2>@stderr /usr/bin/play takeoff.wav; exp_continue }
+    "type=obstacle&event=Cyber Obstacle: waypoint change" { exec >@stdout 2>@stderr /usr/bin/play waypoint_change.wav; exp_continue }
+    "type=obstacle&event=Cyber Obstacle: cargo drop" { exec >@stdout 2>@stderr /usr/bin/play cargo_drop.wav; exp_continue }
+    "type=obstacle&event=Cyber Obstacle: speed change" { exec >@stdout 2>@stderr /usr/bin/play speed_change.wav; exp_continue }
+    "type=obstacle&event=Cyber Obstacle: altitude change" { exec >@stdout 2>@stderr /usr/bin/play altitude_change.wav; exp_continue }
+#    "type=disarm&event=Disarming motors" { exec >@stdout 2>@stderr /usr/bin/play "Disarming motors"; exp_continue }
+}
+
